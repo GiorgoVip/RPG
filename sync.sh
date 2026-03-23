@@ -9,10 +9,19 @@ git config user.name
 echo "GIT: email:"
 git config user.email
 
-git config --local init.default branch main
-git config --local http.version HTTP/1.1
+##########################
+##########################
 
 
-git remote add origin https://try.gogs.io/Giorgo/rasdr.git #// reset with git config remote.origin.url (<url>)
+#git remote add origin https://try.gogs.io/Giorgo/rasdr.git #// reset with git config remote.origin.url (<url>)
 
 git branch -M main
+
+##########################
+git fetch origin
+
+git pull origin
+
+
+
+git status

@@ -13,11 +13,11 @@ git config user.email
 ##########################
 
 
-git remote add origin https://try.gogs.io/Giorgo/RPG.git #// reset with git config remote.origin.url (<url>)
+#git remote add origin https://try.gogs.io/Giorgo/RPG.git #// reset with git config remote.origin.url (<url>)
 
 git branch -M main
 
-
+##########################
 git add --all
 
 git status
