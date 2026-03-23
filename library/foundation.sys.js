@@ -1,0 +1,2 @@
+class RPG{}
+with(RPG){}
