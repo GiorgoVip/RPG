@@ -4,7 +4,7 @@
 
 #// git rm (--cached) <file> then commit			#// be carefull and have backups
 echo "GIT: username:"
-git config user.name
+git config user.name "GiorgoVip" ; git config user.name
 
 echo "GIT: email:"
 git config user.email
