@@ -18,7 +18,7 @@ git config user.email
 git branch -M main
 
 ##########################
-git fetch origin
+#git fetch origin
 
 git pull origin
 
