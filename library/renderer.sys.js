@@ -13,10 +13,10 @@ class RPG_Renderer
 			
 			this.ctx.font = "25px nunito";
 			
-
 			this.ctx.fillStyle = "#ffffffff";
-			//this.ctx.fillRect(0,0,this.canv.width,this.canv.height);
 			print(this.ctx);
+			
+			this.bgi = new Image(); this.eni = new Image();
 		}
 		else
 		{
@@ -29,12 +29,19 @@ class RPG_Renderer
 	{
 		///
 	}
-	
-	update()
+	//*pulse()
+	drawBG(src)
 	{
-		///
+		this.bgi.src = src;	// might cause some latency issues
+		this.ctx.drawImage( this.bgi, 0, 0, this.canv.width, this.canv.height );
+	}
+	drawEN(src)
+	{
+		this.eni.src = src;	// might cause some latency issues
+		this.ctx.drawImage( this.eni, 0, 0, this.canv.width, this.canv.height );
 	}
 }
+
 
 class RPG_Color
 {

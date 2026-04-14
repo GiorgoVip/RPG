@@ -22,17 +22,17 @@ class RPG_Intro
 		this.audio.load();
 		
 		// load sauce sources:
-		this.storyBoard = [];
+		this.sroot = storyBoardRoot;//this.storyBoard = [];
 		//this.audio.ref = this;
 		//this.audio.onloadeddata = function(){
-		let img;	// ontimeupdate // duration is not available until loaded
+		//let img;	// ontimeupdate // duration is not available until loaded
 		//for(let i = 0; i <= this.duration / this.ref.timeSection; ++i)
-		for(let i = 0; i != 6; ++i) // storyBoard has a fixed number of images anyway
+		/*for(let i = 0; i != 6; ++i) // storyBoard has a fixed number of images anyway
 		{
 			img = new Image();
 			img.src = storyBoardRoot + i + ".png";
 			this.storyBoard[i] = img;
-		}
+		}*/
 		//};
 		this.txtConfig =
 		[
@@ -40,43 +40,43 @@ class RPG_Intro
 				{
 					txt: "Welcomes",
 					btime: 2.0,
-					pos: {x:150, y:300},
+					pos: {x:150, y:300}
 				},
 				{
 					txt: "Kek",
 					btime: 3.0,
-					pos: {x:100, y:200},
+					pos: {x:100, y:200}
 				},
 			],
 			[
 				{
 					txt: "TO",
 					btime: 18.0,
-					pos: {x:150, y:300},
+					pos: {x:150, y:300}
 				},
 			],
 			[
 				{
 					txt: "Ur memos",
 					btime: 35.0,
-					pos: {x:200, y:300},
+					pos: {x:200, y:300}
 				},
 				{
 					txt: "Ur",
 					btime: 36.0,
-					pos: {x:300, y:300},
+					pos: {x:300, y:300}
 				},
 				{
 					txt: "Ine",
 					btime: 37.0,
-					pos: {x:350, y:300},
-				},
+					pos: {x:350, y:300}
+				}
 				
 			],
 		];
-		this.audio.ref = this;
-		this.audio.ontimeupdate = this.playback;
-
+		this.play=true;
+		//this.audio.ref = this;
+		this.audio.ontimeupdate = this.playback.bind(this);
 	}
 	destruct()
 	{
@@ -86,15 +86,15 @@ class RPG_Intro
 	test()
 	{
 		
-		print("SAUCE");
+		/*print("SAUCE");
 		print(this.storyBoard[0]);print("SAUCE");
-		this.renderer.ctx.drawImage(this.storyBoard[5], 0, 0, this.renderer.canv.width, this.renderer.canv.height);
+		this.renderer.ctx.drawImage(this.storyBoard[5], 0, 0, this.renderer.canv.width, this.renderer.canv.height);*/
 	}
 	start()//ts)
 	{
 		//this.timeStart = ts;
 		this.running = true;	// put our update function in the updateTask list
-		this.renderer.ctx.drawImage(this.storyBoard[5], 0, 0, this.renderer.canv.width, this.renderer.canv.height);
+		this.renderer.drawBG(this.sroot+( 5 )+".png");//this.storyBoard[5]);//, 0, 0, this.renderer.canv.width, this.renderer.canv.height);
 	}
 	haltz()
 	{
@@ -105,26 +105,26 @@ class RPG_Intro
 	{
 		// audio currentTime is in sec
 		
-		let idx = Math.trunc( (this.currentTime+0.1) / this.ref.timeSection );
+		let idx = Math.trunc( (this.audio.currentTime+0.3) / this.timeSection );
 		
-		print("crntTime: "+Math.trunc(this.currentTime)+"sec crntIdx: "+ idx );
+		print("crntTime: "+Math.trunc(this.audio.currentTime)+"sec crntIdx: "+ idx );
 		
-		this.ref.renderer.ctx.drawImage(
-		 this.ref.storyBoard[ idx ],
-		 0, 0, this.ref.renderer.canv.width, this.ref.renderer.canv.height);
+		this.renderer.drawBG(
+		 this.sroot+( idx )+".png"); //this.storyBoard[ idx ]); //,
+		// 0, 0, this.ref.renderer.canv.width, this.ref.renderer.canv.height);
 		
-		for(let i in this.ref.txtConfig[idx])
+		for(let i in this.txtConfig[idx])
 		{
 		
-			this.ref.renderer.ctx.fillStyle = "rgba(255,255,255,"+ (this.currentTime - this.ref.txtConfig[idx][i].btime) +")";
+			this.renderer.ctx.fillStyle = "rgba(255,255,255,"+ (this.audio.currentTime - this.txtConfig[idx][i].btime) +")";
 		
-			this.ref.renderer.ctx.fillText( this.ref.txtConfig[idx][i].txt,
-			 this.ref.txtConfig[idx][i].pos.x,
-			 this.ref.txtConfig[idx][i].pos.y);
+			this.renderer.ctx.fillText( this.txtConfig[idx][i].txt,
+			 this.txtConfig[idx][i].pos.x,
+			 this.txtConfig[idx][i].pos.y);
 			 //(this.ref.renderer.canv.width/2) - (this.ref.renderer.ctx.measureText("Riguma Barazu").width/2),
 			 //this.ref.renderer.canv.height/2);
 		}
-		this.ref.renderer.ctx.fillStyle = "#ffffffff";
+		this.renderer.ctx.fillStyle = "#ffffffff";
 	}
 	/*update(ts)
 	{
