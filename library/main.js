@@ -41,8 +41,9 @@ class RPG_Input
 		{
 			this.intro.play=false;
 			this.intro.audio.currentTime=95;
-			window.onkeydown = RPG_Input.action.bind(this);
 			
+			window.onkeydown = RPG_Input.action.bind(this);
+			document.getElementById("actionMario").onclick = RPG_Input.attack.bind(this);
 			// Now we can actually start!
 			this.levels.load(1);
 			this.start();					/// Yes I should have made it more dynamic by making the intro a true level but I don't have time for that and Web & JS is annoying lol, especially Web
@@ -61,6 +62,8 @@ class RPG_Input
 	static action(ke)
 	{
 		print("Input Key: "+ke.key);
+		
+	   if(this.centity == -1)
 		switch(ke.key)
 		{
 			case "m":
@@ -97,7 +100,7 @@ class RPG_Input
 				break;
 			}
 			case "ArrowRight":
-			{
+			{	
 				/*this.sel = ['x','y'][this.player.dir%2];
 				this.add = [1,-1,-1,1][this.player.dir%4];
 				this.player.pos[this.sel] += this.add;
@@ -108,7 +111,7 @@ class RPG_Input
 				break;
 			}
 			case "ArrowLeft":
-			{
+			{	//this.sfx.turner.play();
 				/*this.sel = ['x','y'][this.player.dir%2];
 				this.add = [-1,1,1,-1][this.player.dir%4];
 				this.player.pos[this.sel] += this.add;
@@ -120,6 +123,21 @@ class RPG_Input
 										//!    And small negative numbers are basically large numbers, but ofc JS put in the effort of not being regular computer numbers so in JS it goes rogue, so basically do not turn a lot other wise it will break
 				break;
 			}
+		}
+	}
+	static attack()
+	{print("ATK: "+this.player.turn);	this.sfx.attack.play();
+		if(this.centity != -1 && this.player.turn)
+		{
+			//this.player.turn = false;
+			console.log("evil PRE: "+this.levels.levels[this.levels.clevel].enemies[this.centity].health); --this.levels.levels[this.levels.clevel].enemies[this.centity].health; console.log("evil PST: "+this.levels.levels[this.levels.clevel].enemies[this.centity].health);
+			if(!this.levels.levels[this.levels.clevel].enemies[this.centity].health)
+			{	// actually a task for the enemy health setter...
+				this.levels.levels[this.levels.clevel].enemies[this.centity].resetHealth();
+				this.centity = -1;	//this.player.turn = true;
+				--this.player.remEnemies; if(this.player.remEnemies <= 0) this.levels.loadNext();
+			}
+			else { this.player.turn = false; window.setTimeout(this.levels.levels[this.levels.clevel].enemies[this.centity].attack.bind(this.levels.levels[this.levels.clevel].enemies[this.centity]), 500); }
 		}
 	}
 	

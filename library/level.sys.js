@@ -31,7 +31,7 @@ class RPG_Levels
 				name: "basement",
 				
 				theme: RPG_THEME_BLUE,
-										enemies: [ new RPG_ENEMY_GHOST(rpg) ], chance: 30,//%
+										remEnemies: 3, chance: 10, enemies: [ new RPG_ENEMY_GHOST(rpg), new RPG_ENEMY_BLOB(rpg) ],
 				map: [
 				
 				"##############",
@@ -49,8 +49,8 @@ class RPG_Levels
 			{
 				name: "cold-descent",
 				
-				theme: RPG_THEME_BLUE,
-				//mxl: 5,
+				theme: RPG_THEME_PYRAMID,
+										remEnemies: 5, chance: 30, enemies: [ new RPG_ENEMY_BAT(rpg), new RPG_ENEMY_BLOB(rpg), new RPG_ENEMY_KETCHUP(rpg) ],
 				map: [
 				
 				"#####",
@@ -98,6 +98,7 @@ class RPG_Levels
 				break;
 			}
 		} // test this please
+		this.rpg.player.resetHealth(); this.rpg.player.remEnemies = this.levels[this.clevel].remEnemies; this.rpg.bgm.select(this.levels[this.clevel].theme).play();
 	}
 	loadNext()
 	{
@@ -105,7 +106,7 @@ class RPG_Levels
 	}
 	loadPrev()
 	{
-		this.load(this.clevel-1);
+		if(this.levels[this.clevel-1].map!=undefined) this.load(this.clevel-1);
 	}
 	
 	peek(pos,d)	// + pattern -|-
@@ -160,3 +161,7 @@ class RPG_Levels
 	}
 
 }
+
+
+
+

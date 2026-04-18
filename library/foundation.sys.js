@@ -22,9 +22,15 @@ class RPG
 		////////////////////////////
 		this.player = new RPG_Player(this);
 		
-		this.centity = 0;
+		this.centity = -1;
 		
 		this.levels = new RPG_Levels(this); // [a, b] = [0, 0];
+		
+		this.bgm = new Audio();
+		this.bgm.loop = true;	this.bgm.controls = false;
+		this.bgm.select = function(sel){this.bgm.src = "./resources/music/RPG_dun"+sel+".mp3"; return this.bgm;}.bind(this);
+		
+		this.sfx = {walker: new Audio("./resources/sfx/walker.wav"), turner: new Audio("./resources/sfx/turning.wav"),attack: new Audio("./resources/sfx/attack.wav")};
 		
 		let introMusic = new Audio();
 		introMusic.src = "./resources/music/RPG_intro.mp3";//config.audioList("intro");//
@@ -60,6 +66,7 @@ class RPG
 		this.levels.render();
 		
 		if(this.centity!=-1) this.levels.levels[this.levels.clevel].enemies[this.centity].render();
+		this.player.renderInterface();
 		
 		this.pts = this.ts;
 		

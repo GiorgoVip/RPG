@@ -38,21 +38,31 @@ class RPG_Intro
 		[
 			[
 				{
-					txt: "Welcomes",
-					btime: 2.0,
-					pos: {x:150, y:300}
+					txt: "Welcome warrior",
+					btime: 1.0,
+					pos: {x:200, y:120}
 				},
 				{
-					txt: "Kek",
+					txt: "To the lands of Kekeke!",
 					btime: 3.0,
-					pos: {x:100, y:200}
+					pos: {x:150, y:170}
+				},
+				{
+					txt: "You need to save de pirinesense",
+					btime: 7.0,
+					pos: {x:150, y:220}
 				},
 			],
 			[
 				{
-					txt: "TO",
+					txt: "blablabla",
 					btime: 18.0,
 					pos: {x:150, y:300}
+				},
+				{
+					txt: "ghelp meh",
+					btime: 23.0,
+					pos: {x:150, y:170}
 				},
 			],
 			[
